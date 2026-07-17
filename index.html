@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中央建託株式会社 | 名古屋の不動産・土地・ビル管理・建築修繕</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter for English, Shippori Mincho for premium serif -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2 family=Inter:wght@300;400;600;800&family=Shippori+Mincho:wght@400;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Style Settings and Animations -->
+    <style>
+        body {
+            font-family: 'Shippori Mincho', 'Inter', serif;
+            scroll-behavior: smooth;
+        }
+        .font-english {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Marquee Endless Scroll Animation */
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            animation: marquee 25s linear infinite;
+        }
+        /* Fade-in active transitions */
+        .page-transition {
+            transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
+        }
+        /* Custom scrollbar for premium touch with bright red accent */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b7282e; /* Updated to brand red #b7282e */
+            border-radius: 3px;
+        }
+        /* Hide default scrollbar for carousel but keep functional */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            red: '#b7282e',        // Specific requested brand red
+                            redDark: '#8e1c20',    // Deeper crimson hover tone
+                            dark: '#111111',
+                            darkGray: '#1c1c1c',
+                            lightGray: '#f8f8f8',
+                            navy: '#0f1a2c'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white text-brand-dark antialiased overflow-x-hidden selection:bg-brand-red selection:text-white">
+
+    <!-- ========================================== -->
+    <!-- NAVIGATION BAR (Optimized for light bg)    -->
+    <!-- ========================================== -->
+    <header id="main-header" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 py-4 px-4 md:px-12 flex justify-between items-center bg-white/95 backdrop-blur-md shadow-sm">
+        <!-- Logo Wrapper (Consistently styled for bright backgrounds) -->
+        <a href="#" onclick="navigateTo('home'); return false;" class="flex items-center space-x-3 group">
+            <div class="relative w-12 h-12 flex items-center justify-center rounded-full border border-brand-red bg-brand-red bg-opacity-5">
+                <svg id="logo-main" class="w-8 h-8 text-brand-red transition-opacity duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                </svg>
+            </div>
+            <div>
+                <span id="brand-text" class="text-brand-dark font-bold tracking-widest text-lg block transition-colors duration-300">中央建託</span>
+                <span id="brand-subtext" class="text-gray-500 font-english text-xs block tracking-wider transition-colors duration-300">CHUO BUILDING TRUST</span>
+            </div>
+        </a>
+
+        <!-- Desktop Navigation with Red Accents -->
+        <nav class="hidden lg:flex items-center space-x-8 text-sm tracking-wider font-semibold">
+            <a href="#" onclick="navigateTo('home'); return false;" class="nav-link text-brand-dark hover:text-brand-red transition duration-200 py-2">HOME</a>
+            <a href="#" onclick="navigateTo('company'); return false;" class="nav-link text-brand-dark hover:text-brand-red transition duration-200 py-2">会社概要</a>
+            <!-- Dropdown for business -->
+            <div class="relative group">
+                <a href="#" onclick="navigateTo('jigyo'); return false;" class="nav-link text-brand-dark hover:text-brand-red transition duration-200 py-2 flex items-center space-x-1">
+                    <span>事業内容</span>
+                    <i class="fas fa-chevron-down text-xs"></i>
+                </a>
+                <div class="absolute top-full left-0 mt-2 w-56 bg-brand-darkGray border-t-2 border-brand-red text-white rounded-b-md shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+                    <a href="#" onclick="navigateTo('jigyo-tochi'); return false;" class="block px-4 py-3 hover:bg-brand-dark hover:text-brand-red text-xs tracking-wider transition">不動産コンサルティング</a>
+                    <a href="#" onclick="navigateTo('jigyo-仲介'); return false;" class="block px-4 py-3 hover:bg-brand-dark hover:text-brand-red text-xs tracking-wider transition">不動産売買・賃貸・仲介</a>
+                    <a href="#" onclick="navigateTo('jigyo-newopen'); return false;" class="block px-4 py-3 hover:bg-brand-dark hover:text-brand-red text-xs tracking-wider transition">不動産管理</a>
+                    <a href="#" onclick="navigateTo('jigyo-apartmanagement'); return false;" class="block px-4 py-3 hover:bg-brand-dark hover:text-brand-red text-xs tracking-wider transition">建築・修繕工事</a>
+                </div>
+            </div>
+            <a href="#" onclick="navigateTo('sell-top'); return false;" class="nav-link text-brand-dark hover:text-brand-red transition duration-200 py-2">売買物件</a>
+            <a href="#" onclick="navigateTo('rental'); return false;" class="nav-link text-brand-dark hover:text-brand-red transition duration-200 py-2">賃貸物件</a>
+            <a href="#" onclick="navigateTo('kanri'); return false;" class="nav-link text-brand-dark hover:text-brand-red transition duration-200 py-2">管理物件</a>
+            <a href="#" onclick="navigateTo('jisseki'); return false;" class="nav-link text-brand-dark hover:text-brand-red transition duration-200 py-2">実績一覧</a>
+            
+            <button onclick="openLoginModal()" class="ml-4 px-5 py-2.5 bg-transparent border border-brand-red text-brand-red hover:bg-brand-red hover:text-white rounded-full transition duration-300 font-semibold text-xs flex items-center space-x-2">
+                <i class="fas fa-lock"></i>
+                <span>会員ログイン</span>
+            </button>
+            <a href="#" onclick="navigateTo('contact'); return false;" class="px-5 py-2.5 bg-brand-red text-white hover:bg-brand-redDark rounded-full transition duration-300 font-semibold text-xs flex items-center space-x-2 shadow-lg">
+                <i class="fas fa-envelope"></i>
+                <span>お問い合わせ</span>
+            </a>
+        </nav>
+
+        <!-- Mobile Navigation Menu Toggle -->
+        <div class="lg:hidden flex items-center space-x-4">
+            <button onclick="openLoginModal()" class="p-2 text-brand-red border border-brand-red rounded-full hover:bg-brand-red hover:text-white transition">
+                <i class="fas fa-user-lock"></i>
+            </button>
+            <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="p-2 text-brand-dark focus:outline-none">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path id="hamburger-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="fixed inset-0 bg-brand-dark bg-opacity-95 z-40 hidden flex-col justify-between py-24 px-8 backdrop-blur-lg">
+        <nav class="flex flex-col space-y-6 text-xl text-center text-white font-medium">
+            <a href="#" onclick="navigateTo('home'); toggleMobileMenu(); return false;" class="hover:text-brand-red transition py-2">HOME</a>
+            <a href="#" onclick="navigateTo('company'); toggleMobileMenu(); return false;" class="hover:text-brand-red transition py-2">会社概要</a>
+            <!-- Sub-accordion for jigyo -->
+            <div class="flex flex-col space-y-2">
+                <a href="#" onclick="navigateTo('jigyo'); toggleMobileMenu(); return false;" class="text-brand-red py-1">事業内容一覧</a>
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                    <a href="#" onclick="navigateTo('jigyo-tochi'); toggleMobileMenu(); return false;" class="bg-brand-darkGray py-2 rounded hover:text-brand-red text-gray-300">土地コンサル</a>
+                    <a href="#" onclick="navigateTo('jigyo-仲介'); toggleMobileMenu(); return false;" class="bg-brand-darkGray py-2 rounded hover:text-brand-red text-gray-300">売買仲介</a>
+                    <a href="#" onclick="navigateTo('jigyo-newopen'); toggleMobileMenu(); return false;" class="bg-brand-darkGray py-2 rounded hover:text-brand-red text-gray-300">管理経営</a>
+                    <a href="#" onclick="navigateTo('jigyo-apartmanagement'); toggleMobileMenu(); return false;" class="bg-brand-darkGray py-2 rounded hover:text-brand-red text-gray-300">建築修繕</a>
+                </div>
+            </div>
+            <a href="#" onclick="navigateTo('sell-top'); toggleMobileMenu(); return false;" class="hover:text-brand-red transition py-2">売買物件</a>
+            <a href="#" onclick="navigateTo('rental'); toggleMobileMenu(); return false;" class="hover:text-brand-red transition py-2">賃貸物件</a>
+            <a href="#" onclick="navigateTo('kanri'); toggleMobileMenu(); return false;" class="hover:text-brand-red transition py-2">管理物件</a>
+            <a href="#" onclick="navigateTo('jisseki'); toggleMobileMenu(); return false;" class="hover:text-brand-red transition py-2">実績一覧</a>
+            <a href="#" onclick="navigateTo('contact'); toggleMobileMenu(); return false;" class="text-brand-red hover:text-white transition py-2"><i class="fas fa-envelope mr-1"></i>お問い合わせ</a>
+        </nav>
+        <div class="text-center text-xs text-gray-500">
+            <p>中央建託株式会社 © 2026 All Rights Reserved.</p>
+        </div>
+    </div>
+
+    <!-- Member Login Modal -->
+    <div id="login-modal" class="fixed inset-0 bg-black bg-opacity-70 z-50 flex items-center justify-center hidden p-4 backdrop-blur-sm">
+        <div class="bg-brand-darkGray border-2 border-brand-red text-white rounded-2xl w-full max-w-md p-8 relative transform scale-95 transition-all duration-300 shadow-2xl">
+            <button onclick="closeLoginModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white transition">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+            <div class="text-center mb-6">
+                <div class="inline-flex p-3 rounded-full bg-brand-red bg-opacity-10 text-brand-red mb-3">
+                    <i class="fas fa-user-lock text-3xl"></i>
+                </div>
+                <h3 class="text-xl font-bold font-english">MEMBERS LOGIN</h3>
+                <p class="text-xs text-gray-400 mt-1">会員向け限定情報はこちらから</p>
+            </div>
+            
+            <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1">ユーザー名 または メールアドレス</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500"><i class="fas fa-user"></i></span>
+                        <input type="text" required class="w-full pl-10 pr-4 py-3 bg-brand-dark border border-gray-700 rounded-lg focus:outline-none focus:border-brand-red text-sm text-white" placeholder="username or email">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1">パスワード</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500"><i class="fas fa-key"></i></span>
+                        <input type="password" required class="w-full pl-10 pr-4 py-3 bg-brand-dark border border-gray-700 rounded-lg focus:outline-none focus:border-brand-red text-sm text-white" placeholder="password">
+                    </div>
+                </div>
+                <div class="flex items-center justify-between text-xs text-gray-400">
+                    <label class="flex items-center space-x-2 cursor-pointer">
+                        <input type="checkbox" class="accent-brand-red rounded">
+                        <span>ログイン状態を保存</span>
+                    </label>
+                    <a href="#" onclick="alert('管理システム管理者へお問い合わせください。'); return false;" class="hover:text-brand-red">パスワード紛失</a>
+                </div>
+                <button type="submit" class="w-full py-3 bg-brand-red text-white font-bold rounded-lg hover:bg-brand-redDark transition-all duration-300">
+                    ログインする
+                </button>
+            </form>
+            <div class="mt-6 text-center text-xs text-gray-500 border-t border-gray-800 pt-4">
+                <p>※本システムは会員様及び地主様・オーナー様専用ページです。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN SITE WRAPPER FOR SINGLE PAGE ROUTING -->
+    <main id="page-wrapper" class="relative">
+
+        <!-- ========================================== -->
+        <!-- 1. HOME PAGE SECTION (DEFAULT VIEW)        -->
+        <!-- ========================================== -->
+        <section id="page-home" class="page-transition">
+            
+            <!-- Hero / First View Section with Bright Real Estate Background Image -->
+            <div class="relative min-h-screen flex items-center justify-center overflow-hidden bg-[url('https://images.unsplash.com/photo-1554469384-e58fac16e23a?auto=format&fit=crop&q=80&w=1920')] bg-cover bg-center">
+                <!-- White/Light Overlay for beautiful legibility on bright image -->
+                <div class="absolute inset-0 bg-white/75 z-10"></div>
+                
+                <!-- Elegant subtle grid elements floating (soft red theme) -->
+                <div class="absolute inset-0 z-10 bg-[radial-gradient(ellipse_at_center,rgba(230,0,18,0.08),transparent_60%)] pointer-events-none"></div>
+
+                <!-- Main Content Container in Hero -->
+                <div class="relative z-20 max-w-7xl mx-auto w-full px-4 md:px-12 flex flex-col justify-center pb-12 pt-32 h-full">
+                    
+                    <!-- Core Copy & Slogan Layout -->
+                    <div class="w-full lg:w-3/4 text-left">
+                        <span class="inline-block bg-brand-red/10 text-brand-red font-english font-semibold text-xs tracking-widest uppercase mb-4 px-3 py-1 rounded-full">
+                            CREATE FUTURE, BEYOND IMAGINATION.
+                        </span>
+                        
+                        <!-- Main Big Heading - Slogan (Premium Serif with Red accents) -->
+                        <h1 class="text-3xl md:text-5xl lg:text-6xl text-brand-dark font-bold leading-tight tracking-wider mb-6">
+                            名古屋のまちを<span class="text-brand-red">『創造』</span>し、<br>
+                            人と人との<span class="text-brand-red">『信頼』</span>を築く
+                        </h1>
+                        
+                        <!-- Sub Slogan -->
+                        <p class="text-brand-red font-bold text-lg md:text-xl tracking-widest mb-4">
+                            創造と信頼の不動産取引
+                        </p>
+
+                        <p class="text-brand-dark font-medium text-sm md:text-base tracking-widest max-w-2xl mb-8 leading-relaxed">
+                            真に価値ある未来 of 名古屋をカタチにし、次世代へと続く信頼の絆を育みます。中央建託は、愛知県名古屋市中区丸の内を拠点とし、不動産コンサルティング・売買仲介・一括管理・建築修繕の4大ソリューションでお客様をトータルサポートいたします。
+                        </p>
+
+                        <!-- Action Buttons in Hero with Red Styling -->
+                        <div class="flex flex-wrap gap-4">
+                            <a href="#" onclick="navigateTo('jigyo'); return false;" class="px-8 py-3.5 bg-brand-red text-white font-semibold text-xs tracking-widest hover:bg-brand-dark hover:text-white rounded-full transition-all duration-300 shadow-xl">
+                                事業紹介を見る
+                            </a>
+                            <a href="#" onclick="navigateTo('company'); return false;" class="px-8 py-3.5 bg-white border border-gray-300 text-brand-dark font-semibold text-xs tracking-widest hover:bg-brand-red hover:text-white hover:border-brand-red rounded-full transition-all duration-300 shadow-sm">
+                                会社を知る
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Infinite Horizontal Text Slider (English slogan - Bright Red theme) -->
+            <div class="bg-brand-dark py-4 overflow-hidden border-y border-brand-red border-opacity-30">
+                <div class="flex whitespace-nowrap w-max animate-marquee">
+                    <span class="text-white font-english text-base md:text-xl font-light tracking-[0.2em] uppercase mx-4">
+                        CREATE FUTURE, BEYOND IMAGINATION. &nbsp;&nbsp;<span class="text-brand-red">✦</span>&nbsp;&nbsp; CHUO BUILDING TRUST &nbsp;&nbsp;<span class="text-brand-red">✦</span>&nbsp;&nbsp; 名古屋を創造する &nbsp;&nbsp;<span class="text-brand-red">✦</span>&nbsp;&nbsp;
+                    </span>
+                    <span class="text-white font-english text-base md:text-xl font-light tracking-[0.2em] uppercase mx-4">
+                        CREATE FUTURE, BEYOND IMAGINATION. &nbsp;&nbsp;<span class="text-brand-red">✦</span>&nbsp;&nbsp; CHUO BUILDING TRUST &nbsp;&nbsp;<span class="text-brand-red">✦</span>&nbsp;&nbsp; 名古屋を創造する &nbsp;&nbsp;<span class="text-brand-red">✦</span>&nbsp;&nbsp;
+                    </span>
+                    <span class="text-white font-english text-base md:text-xl font-light tracking-[0.2em] uppercase mx-4">
+                        CREATE FUTURE, BEYOND IMAGINATION. &nbsp;&nbsp;<span class="text-brand-red">✦</span>&nbsp;&nbsp; CHUO BUILDING TRUST &nbsp;&nbsp;<span class="text-brand-red">✦</span>&nbsp;&nbsp; 名古屋を創造する &nbsp;&nbsp;<span class="text-brand-red">✦</span>&nbsp;&nbsp;
+                    </span>
+                </div>
+            </div>
+
+            <!-- Real-time Brief Status / Update comment block -->
+            <div class="bg-brand-lightGray border-b border-gray-200 py-6">
+                <div class="max-w-7xl mx-auto px-4 md:px-12 flex flex-col md:flex-row items-center md:space-x-8">
+                    <div class="flex items-center space-x-2 bg-brand-red text-white py-1 px-3 rounded text-xs font-semibold tracking-wider mb-2 md:mb-0">
+                        <i class="fas fa-check-circle text-white animate-pulse"></i>
+                        <span>管理受託速報</span>
+                    </div>
+                    <div class="flex-1 overflow-hidden relative h-6 w-full text-sm font-medium">
+                        <div class="absolute inset-0 flex items-center text-gray-700 truncate" id="ticker-comment">
+                            「名古屋市守山区 一棟倉庫ビルの管理業務を受託しました」
+                        </div>
+                    </div>
+                    <a href="#" onclick="navigateTo('jisseki'); return false;" class="text-xs font-bold text-brand-red hover:text-brand-redDark flex items-center space-x-1 mt-2 md:mt-0">
+                        <span>実績一覧を見る</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Section: OUR BUSINESS -->
+            <div class="py-24 px-4 md:px-12 max-w-7xl mx-auto relative overflow-hidden">
+                <!-- Soft red abstract geometric shape -->
+                <div class="absolute right-0 top-1/4 opacity-5 pointer-events-none w-72 md:w-96">
+                    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="45" fill="#e2747a" />
+                    </svg>
+                </div>
+
+                <div class="text-center mb-16">
+                    <span class="font-english text-3xl md:text-5xl font-extrabold tracking-widest text-gray-200 block">OUR BUSINESS</span>
+                    <h2 class="text-xl md:text-2xl text-brand-dark font-semibold relative z-10 -mt-5">創造と信頼を支える、4つの主力事業</h2>
+                    <div class="w-12 h-1 bg-brand-red mx-auto mt-4"></div>
+                </div>
+
+                <!-- 4 Core Business Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative z-10">
+                    
+                    <!-- Card 1: Consulting -->
+                    <div class="group bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100 hover:border-brand-red transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="relative h-48 overflow-hidden bg-brand-navy">
+                                <img src="https://images.unsplash.com/photo-1507537297725-24a1c029d3ca?auto=format&fit=crop&q=80&w=600" alt="不動産コンサルティング" class="w-full h-full object-cover opacity-80 group-hover:scale-110 transition duration-500">
+                                <div class="absolute top-4 left-4 bg-brand-red text-white font-english font-bold text-xs py-1 px-3 rounded">01</div>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-lg font-bold text-brand-dark mb-2">不動産コンサルティング</h3>
+                                <p class="text-xs text-gray-500 mb-4 font-english">REAL ESTATE CONSULTING</p>
+                                <p class="text-sm text-gray-600 leading-relaxed">
+                                    土地有効活用や資産運用、複雑な権利関係の調整、相続対策など、専任の専門家がお客様の利益を最大化するご提案を行います。
+                                </p>
+                            </div>
+                        </div>
+                        <div class="p-6 pt-0">
+                            <a href="#" onclick="navigateTo('jigyo-tochi'); return false;" class="block text-center py-2 bg-brand-lightGray hover:bg-brand-red hover:text-white rounded-lg text-xs font-bold transition duration-300 text-brand-dark">
+                                詳細を見る <i class="fas fa-chevron-right ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Sales and Rental Broking -->
+                    <div class="group bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100 hover:border-brand-red transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="relative h-48 overflow-hidden bg-brand-navy">
+                                <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&q=80&w=600" alt="不動産売買仲介" class="w-full h-full object-cover opacity-80 group-hover:scale-110 transition duration-500">
+                                <div class="absolute top-4 left-4 bg-brand-red text-white font-english font-bold text-xs py-1 px-3 rounded">02</div>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-lg font-bold text-brand-dark mb-2">不動産売買・賃貸・仲介</h3>
+                                <p class="text-xs text-gray-500 mb-4 font-english">SALES & LEASING</p>
+                                <p class="text-sm text-gray-600 leading-relaxed">
+                                    愛知県全域のビル、マンション、商業用地から、一戸建てまで幅広く対応。専任スタッフによる徹底したリサーチ。
+                                </p>
+                            </div>
+                        </div>
+                        <div class="p-6 pt-0">
+                            <a href="#" onclick="navigateTo('jigyo-仲介'); return false;" class="block text-center py-2 bg-brand-lightGray hover:bg-brand-red hover:text-white rounded-lg text-xs font-bold transition duration-300 text-brand-dark">
+                                詳細を見る <i class="fas fa-chevron-right ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Property Management -->
+                    <div class="group bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100 hover:border-brand-red transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="relative h-48 overflow-hidden bg-brand-navy">
+                                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=600" alt="不動産管理" class="w-full h-full object-cover opacity-80 group-hover:scale-110 transition duration-500">
+                                <div class="absolute top-4 left-4 bg-brand-red text-white font-english font-bold text-xs py-1 px-3 rounded">03</div>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-lg font-bold text-brand-dark mb-2">不動産管理</h3>
+                                <p class="text-xs text-gray-500 mb-4 font-english">PROPERTY MANAGEMENT</p>
+                                <p class="text-sm text-gray-600 leading-relaxed">
+                                    CPM（米国公認不動産経営管理士）のノウハウを持つプロ集団。賃貸経営分析から高い稼働率の維持までトータルサポート。
+                                </p>
+                            </div>
+                        </div>
+                        <div class="p-6 pt-0">
+                            <a href="#" onclick="navigateTo('jigyo-newopen'); return false;" class="block text-center py-2 bg-brand-lightGray hover:bg-brand-red hover:text-white rounded-lg text-xs font-bold transition duration-300 text-brand-dark">
+                                詳細を見る <i class="fas fa-chevron-right ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Construction/Renovation -->
+                    <div class="group bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100 hover:border-brand-red transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="relative h-48 overflow-hidden bg-brand-navy">
+                                <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&q=80&w=600" alt="建築・修繕工事" class="w-full h-full object-cover opacity-80 group-hover:scale-110 transition duration-500">
+                                <div class="absolute top-4 left-4 bg-brand-red text-white font-english font-bold text-xs py-1 px-3 rounded">04</div>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-lg font-bold text-brand-dark mb-2">建築・修繕工事</h3>
+                                <p class="text-xs text-gray-500 mb-4 font-english">CONSTRUCTION & REPAIR</p>
+                                <p class="text-sm text-gray-600 leading-relaxed">
+                                    リフォーム・リノベーションはもちろん、建物の耐久性を維持する大規模修繕工事まで、適切な長期修繕計画とともにご提案。
+                                </p>
+                            </div>
+                        </div>
+                        <div class="p-6 pt-0">
+                            <a href="#" onclick="navigateTo('jigyo-apartmanagement'); return false;" class="block text-center py-2 bg-brand-lightGray hover:bg-brand-red hover:text-white rounded-lg text-xs font-bold transition duration-300 text-brand-dark">
+                                詳細を見る <i class="fas fa-chevron-right ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Section: MAGAZINE (Features & Special Columns) with custom drag styling -->
+            <div class="bg-brand-dark text-white py-24 relative overflow-hidden">
+                <div class="absolute left-0 bottom-0 opacity-5 pointer-events-none w-96 transform scale-y-[-1]">
+                    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="45" fill="#e2747a" />
+                    </svg>
+                </div>
+
+                <div class="max-w-7xl mx-auto px-4 md:px-12 flex flex-col md:flex-row justify-between items-start md:items-end mb-12">
+                    <div>
+                        <span class="font-english text-3xl md:text-5xl font-extrabold tracking-widest text-gray-800 block">MAGAZINE & SPECIAL</span>
+                        <h2 class="text-xl md:text-2xl text-brand-red font-semibold -mt-2">不動産知識を深める特集記事コラム</h2>
+                    </div>
+                    <!-- Navigation / Drag indicator -->
+                    <div class="flex items-center space-x-4 mt-6 md:mt-0">
+                        <div class="flex items-center space-x-2 text-xs text-gray-400 font-english">
+                            <span class="inline-block w-2 h-2 rounded-full bg-brand-red animate-ping"></span>
+                            <span>DRAG TO SCROLL</span>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="scrollCarousel('left')" class="w-10 h-10 border border-gray-700 hover:border-brand-red rounded-full flex items-center justify-center transition">
+                                <i class="fas fa-chevron-left text-sm text-gray-300"></i>
+                            </button>
+                            <button onclick="scrollCarousel('right')" class="w-10 h-10 border border-gray-700 hover:border-brand-red rounded-full flex items-center justify-center transition">
+                                <i class="fas fa-chevron-right text-sm text-gray-300"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Custom Carousel Wrapper -->
+                <div class="overflow-x-auto whitespace-nowrap px-4 md:px-12 scroll-smooth no-scrollbar select-none" id="magazine-carousel">
+                    <div class="inline-flex space-x-6 pb-8">
+                        
+                        <!-- Column 1 -->
+                        <div class="w-80 whitespace-normal bg-brand-darkGray border border-gray-800 rounded-2xl overflow-hidden shadow-xl hover:border-brand-red transition duration-300">
+                            <div class="relative h-44">
+                                <img src="https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&q=80&w=500" class="w-full h-full object-cover">
+                                <div class="absolute top-3 left-3 bg-brand-dark bg-opacity-70 text-[10px] text-brand-red px-2 py-0.5 rounded font-semibold">賃貸豆知識</div>
+                            </div>
+                            <div class="p-6">
+                                <h4 class="text-base font-bold text-white line-clamp-2 mb-3">
+                                    賃貸借契約における保証人の極度額はいくらに設定すべきか？
+                                </h4>
+                                <p class="text-xs text-gray-400 mb-4 line-clamp-3">
+                                    民法改正にともない必須化された連帯保証人の極度額。オーナー様が不利益を被らない設定ポイントを詳しく検証します。
+                                </p>
+                                <a href="#" onclick="alert('詳細記事へ遷移します（モックアップ）'); return false;" class="text-xs text-brand-red font-bold hover:underline">
+                                    記事を読み進める <i class="fas fa-arrow-right ml-1"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Column 2 -->
+                        <div class="w-80 whitespace-normal bg-brand-darkGray border border-gray-800 rounded-2xl overflow-hidden shadow-xl hover:border-brand-red transition duration-300">
+                            <div class="relative h-44">
+                                <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&q=80&w=500" class="w-full h-full object-cover">
+                                <div class="absolute top-3 left-3 bg-brand-dark bg-opacity-70 text-[10px] text-brand-red px-2 py-0.5 rounded font-semibold">オフィシャルパートナー</div>
+                            </div>
+                            <div class="p-6">
+                                <h4 class="text-base font-bold text-white line-clamp-2 mb-3">
+                                    名古屋グランパス【鯱の大祭典】オフィシャルパートナー協賛報告
+                                </h4>
+                                <p class="text-xs text-gray-400 mb-4 line-clamp-3">
+                                    中央建託株式会社は、地域活性化を応援するため、地元名古屋を代表するサッカークラブ名古屋グランパスをサポートしています。
+                                </p>
+                                <a href="#" onclick="alert('協賛活動報告へ遷移します'); return false;" class="text-xs text-brand-red font-bold hover:underline">
+                                    記事を読み進める <i class="fas fa-arrow-right ml-1"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Column 3 -->
+                        <div class="w-80 whitespace-normal bg-brand-darkGray border border-gray-800 rounded-2xl overflow-hidden shadow-xl hover:border-brand-red transition duration-300">
+                            <div class="relative h-44">
+                                <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&q=80&w=500" class="w-full h-full object-cover">
+                                <div class="absolute top-3 left-3 bg-brand-dark bg-opacity-70 text-[10px] text-brand-red px-2 py-0.5 rounded font-semibold">お知らせ</div>
+                            </div>
+                            <div class="p-6">
+                                <h4 class="text-base font-bold text-white line-clamp-2 mb-3">
+                                    LINEトークで気軽に解決！名古屋の不動産・空地空家相談
+                                </h4>
+                                <p class="text-xs text-gray-400 mb-4 line-clamp-3">
+                                    タイムラインで土地オーナー様向けの耳寄り情報や地域情報を配信。お悩みは一対一のトークでいつでも個別に対応します。
+                                </p>
+                                <a href="#" onclick="alert('LINE公式アカウント案内へ遷移します'); return false;" class="text-xs text-brand-red font-bold hover:underline">
+                                    記事を読み進める <i class="fas fa-arrow-right ml-1"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Column 4 -->
+                        <div class="w-80 whitespace-normal bg-brand-darkGray border border-gray-800 rounded-2xl overflow-hidden shadow-xl hover:border-brand-red transition duration-300">
+                            <div class="relative h-44">
+                                <img src="https://images.unsplash.com/photo-1544377193-33dcf4d68fb5?auto=format&fit=crop&q=80&w=500" class="w-full h-full object-cover">
+                                <div class="absolute top-3 left-3 bg-brand-dark bg-opacity-70 text-[10px] text-brand-red px-2 py-0.5 rounded font-semibold">相続対策</div>
+                            </div>
+                            <div class="p-6">
+                                <h4 class="text-base font-bold text-white line-clamp-2 mb-3">
+                                    最新の相続税改正動向。大切な土地と家族を守る最適なアプローチ
+                                </h4>
+                                <p class="text-xs text-gray-400 mb-4 line-clamp-3">
+                                    平成27年、そして直近の改正事項を分析。増税に負けないための不動産活用方法を分かりやすくプロがレクチャーします。
+                                </p>
+                                <a href="#" onclick="alert('特集ページへ遷移します'); return false;" class="text-xs text-brand-red font-bold hover:underline">
+                                    記事を読み進める <i class="fas fa-arrow-right ml-1"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section: NEWS & ARCHIVES -->
+            <div class="py-24 max-w-7xl mx-auto px-4 md:px-12">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                    
+                    <!-- Left: Header description -->
+                    <div class="lg:col-span-1">
+                        <span class="font-english text-3xl md:text-5xl font-extrabold tracking-widest text-gray-200 block">NEWS</span>
+                        <h2 class="text-xl md:text-2xl text-brand-dark font-semibold -mt-2">最新情報・お知らせ</h2>
+                        <p class="text-sm text-gray-500 mt-4 leading-relaxed">
+                            お知らせ、セミナー情報、年末年始の休業案内など、中央建託から届く新着情報一覧。日々更新を続け、信頼の対話を維持します。
+                        </p>
+                        <div class="mt-8 flex space-x-2">
+                            <span class="px-3 py-1 bg-brand-lightGray border border-gray-200 text-xs rounded text-gray-600">全 10 件表示</span>
+                        </div>
+                    </div>
+
+                    <!-- Right: News List -->
+                    <div class="lg:col-span-2 space-y-4">
+                        
+                        <!-- News item 1 -->
+                        <div class="p-5 border-b border-gray-200 hover:bg-brand-lightGray transition rounded-xl flex flex-col sm:flex-row justify-between items-start sm:items-center">
+                            <div class="flex items-start sm:items-center space-x-4">
+                                <span class="text-xs font-english text-gray-400 shrink-0">2026.04.10</span>
+                                <span class="bg-brand-red bg-opacity-20 text-brand-red text-[10px] px-2 py-0.5 rounded shrink-0 font-bold">重要</span>
+                                <a href="#" onclick="alert('ニュース詳細を表示します: [2026年度版] 不動産管理受託枠 拡大のお知らせ'); return false;" class="text-sm font-bold text-brand-dark hover:text-brand-red transition-all line-clamp-1">
+                                    [2026年度版] 賃貸一括管理・受託件数増枠に伴うオーナー相談受付開始
+                                </a>
+                            </div>
+                            <span class="text-xs text-gray-400 font-english mt-2 sm:mt-0">/archives/1104</span>
+                        </div>
+
+                        <!-- News item 2 -->
+                        <div class="p-5 border-b border-gray-200 hover:bg-brand-lightGray transition rounded-xl flex flex-col sm:flex-row justify-between items-start sm:items-center">
+                            <div class="flex items-start sm:items-center space-x-4">
+                                <span class="text-xs font-english text-gray-400 shrink-0">2026.03.15</span>
+                                <span class="bg-gray-200 text-gray-600 text-[10px] px-2 py-0.5 rounded shrink-0 font-bold">セミナー</span>
+                                <a href="#" onclick="alert('ニュース詳細を表示します: 空地・空家有効活用個別相談会のご案内'); return false;" class="text-sm font-bold text-brand-dark hover:text-brand-red transition-all line-clamp-1">
+                                    【名古屋市中区】地主・家主様向け「失敗しない不動産相続対策」個別相談会
+                                </a>
+                            </div>
+                            <span class="text-xs text-gray-400 font-english mt-2 sm:mt-0">/archives/1098</span>
+                        </div>
+
+                        <!-- News item 3 -->
+                        <div class="p-5 border-b border-gray-200 hover:bg-brand-lightGray transition rounded-xl flex flex-col sm:flex-row justify-between items-start sm:items-center">
+                            <div class="flex items-start sm:items-center space-x-4">
+                                <span class="text-xs font-english text-gray-400 shrink-0">2026.02.20</span>
+                                <span class="bg-brand-red bg-opacity-20 text-brand-red text-[10px] px-2 py-0.5 rounded shrink-0 font-bold">お知らせ</span>
+                                <a href="#" onclick="alert('ニュース詳細を表示します: IREM認定CPMデジタルバッジ更新のお知らせ'); return false;" class="text-sm font-bold text-brand-dark hover:text-brand-red transition-all line-clamp-1">
+                                    当社専任スタッフの「CPM (認定不動産経営管理士)」資格更新完了のお知らせ
+                                </a>
+                            </div>
+                            <span class="text-xs text-gray-400 font-english mt-2 sm:mt-0">/archives/1091</span>
+                        </div>
+
+                        <!-- News item 4 -->
+                        <div class="p-5 border-b border-gray-200 hover:bg-brand-lightGray transition rounded-xl flex flex-col sm:flex-row justify-between items-start sm:items-center">
+                            <div class="flex items-start sm:items-center space-x-4">
+                                <span class="text-xs font-english text-gray-400 shrink-0">2026.01.05</span>
+                                <span class="bg-gray-200 text-gray-600 text-[10px] px-2 py-0.5 rounded shrink-0">案内</span>
+                                <a href="#" onclick="alert('ニュース詳細を表示します: 新年ご挨拶と営業時間のお知らせ'); return false;" class="text-sm font-bold text-brand-dark hover:text-brand-red transition-all line-clamp-1">
+                                    令和8年 新年ご挨拶と1月からの営業時間に関するお知らせ
+                                </a>
+                            </div>
+                            <span class="text-xs text-gray-400 font-english mt-2 sm:mt-0">/archives/1085</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Interactive Property Quick Search & Callout banner -->
+            <div class="bg-gradient-to-r from-brand-navy to-brand-dark text-white py-16 px-4 md:px-12">
+                <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between">
+                    <div class="mb-8 lg:mb-0">
+                        <span class="text-xs font-english text-brand-red uppercase tracking-widest font-semibold block mb-2">Find Your Property</span>
+                        <h3 class="text-2xl md:text-3xl font-bold tracking-wider">厳選された最新物件情報</h3>
+                        <p class="text-gray-400 text-xs md:text-sm mt-2 max-w-xl">
+                            名古屋市中区をはじめとするオフィスビル・賃貸店舗・プレミアムマンション・各種駐車場・売買用地情報を随時更新してご紹介。
+                        </p>
+                    </div>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 w-full lg:w-auto">
+                        <a href="#" onclick="navigateTo('sell-top'); return false;" class="px-8 py-5 bg-white text-brand-dark text-center font-bold text-sm tracking-wider rounded-xl shadow-lg hover:bg-brand-red hover:text-white transition duration-300">
+                            <i class="fas fa-home mr-2 text-brand-red"></i> 売買物件一覧へ
+                        </a>
+                        <a href="#" onclick="navigateTo('rental'); return false;" class="px-8 py-5 bg-transparent border border-gray-600 text-center font-bold text-sm tracking-wider rounded-xl hover:border-brand-red hover:text-brand-red transition duration-300">
+                            <i class="fas fa-building mr-2 text-brand-red"></i> 賃貸物件一覧へ
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section: ABOUT US Summary (Human touch with Red theme) -->
+            <div class="py-24 max-w-7xl mx-auto px-4 md:px-12 relative">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <!-- Left Photo visual of elegant building -->
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl h-[450px]">
+                        <img src="https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?auto=format&fit=crop&q=80&w=1200" alt="名古屋丸の内のオフィスビル群" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 text-white">
+                            <p class="text-xs font-english text-brand-red uppercase tracking-wider mb-1 font-semibold">Company Base</p>
+                            <h4 class="text-lg font-bold">名古屋市中区丸の内三丁目</h4>
+                            <p class="text-xs text-gray-300">丸の内YSビル8階に構える、確かな実績の信頼拠点</p>
+                        </div>
+                    </div>
+
+                    <!-- Right text -->
+                    <div>
+                        <span class="font-english text-3xl md:text-5xl font-extrabold tracking-widest text-gray-200 block">ABOUT US</span>
+                        <h2 class="text-xl md:text-2xl text-brand-dark font-semibold -mt-2 mb-6">「想い」に寄り添い、確かな「未来」を建てる</h2>
+                        
+                        <div class="space-y-4 text-sm text-gray-600 leading-relaxed">
+                            <p>
+                                平成4年の創立以来、中央建託は名古屋の土地と人を見つめてまいりました。
+                                土地を単に売買するだけではなく、そこに集う人々、新しく生まれるビジネス、引き継がれるご遺志を多面的に分析し、お客様へ最大限の感動をお届けするお手伝いをいたします。
+                            </p>
+                            <p>
+                                私たちが目指すのは、一度きりの取引ではありません。
+                                経営分析能力の高いスペシャリストたち、そして建築・修繕の実務陣まで一丸となり、世代を超えて末永く頼りにしていただけるパートナーを目指しております。
+                            </p>
+                        </div>
+
+                        <div class="mt-8 pt-8 border-t border-gray-200 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs text-gray-400">代表取締役</p>
+                                <p class="text-lg font-bold text-brand-dark">伊神 聡一</p>
+                            </div>
+                            <a href="#" onclick="navigateTo('company'); return false;" class="px-6 py-3 bg-brand-lightGray hover:bg-brand-red hover:text-white text-xs font-bold rounded-lg transition duration-300 text-brand-dark">
+                                代表メッセージ・会社概要を見る
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 2. COMPANY PROFILE SECTION                 -->
+        <!-- ========================================== -->
+        <section id="page-company" class="page-transition hidden py-24 max-w-7xl mx-auto px-4 md:px-12">
+            
+            <div class="text-center mb-16 pt-12">
+                <span class="font-english text-4xl md:text-6xl font-extrabold tracking-widest text-gray-100 block">COMPANY PROFILE</span>
+                <h2 class="text-2xl md:text-3xl text-brand-dark font-semibold -mt-6">会社概要</h2>
+                <div class="w-16 h-1 bg-brand-red mx-auto mt-4"></div>
+            </div>
+
+            <!-- Representative and Base Info Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-16">
+                <!-- Concept quote column -->
+                <div class="lg:col-span-4 bg-brand-navy text-white p-8 rounded-2xl flex flex-col justify-between border-t-4 border-brand-red">
+                    <div>
+                        <span class="text-xs text-brand-red font-english font-bold uppercase tracking-wider block mb-4">Corporate Message</span>
+                        <h3 class="text-xl font-bold leading-relaxed mb-6 text-white">
+                            信頼を築き、<br>
+                            まちの輝かしい明日の姿を創造する。
+                        </h3>
+                        <p class="text-xs text-gray-400 leading-relaxed font-light">
+                            不動産の真の価値は、その運用方法と、関わる人々との丁寧な合意形成によって形作られます。中央建託は常にその主役であれるよう、誠実な取引をお約束いたします。
+                        </p>
+                    </div>
+                    <div class="mt-12">
+                        <p class="text-[10px] text-gray-500 font-english uppercase">FOUNDED IN 1992</p>
+                        <p class="text-sm font-bold text-brand-red">中央建託株式会社</p>
+                    </div>
+                </div>
+
+                <!-- Table Column -->
+                <div class="lg:col-span-8 overflow-x-auto">
+                    <table class="w-full text-sm text-left border-collapse">
+                        <tbody>
+                            <tr class="border-b border-gray-200">
+                                <th class="py-4 pr-6 font-bold text-brand-dark w-1/3">商号</th>
+                                <td class="py-4 text-gray-600">中央建託株式会社 (英文: CHUO BUILDING TRUST CO., LTD.)</td>
+                            </tr>
+                            <tr class="border-b border-gray-200">
+                                <th class="py-4 pr-6 font-bold text-brand-dark">所在地</th>
+                                <td class="py-4 text-gray-600">
+                                    〒460-0002 名古屋市中区丸の内三丁目9番16号 丸の内YSビル8階<br>
+                                    <span class="text-xs text-gray-400">TEL: 052-957-2122 (代表) / FAX: 052-957-2125</span>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-gray-200">
+                                <th class="py-4 pr-6 font-bold text-brand-dark">資本金</th>
+                                <td class="py-4 text-gray-600">1,000万円</td>
+                            </tr>
+                            <tr class="border-b border-gray-200">
+                                <th class="py-4 pr-6 font-bold text-brand-dark">設立</th>
+                                <td class="py-4 text-gray-600">平成4年 (1992年) 1月28日</td>
+                            </tr>
+                            <tr class="border-b border-gray-200">
+                                <th class="py-4 pr-6 font-bold text-brand-dark">代表取締役</th>
+                                <td class="py-4 text-gray-600">伊神 聡一</td>
+                            </tr>
+                            <tr class="border-b border-gray-200">
+                                <th class="py-4 pr-6 font-bold text-brand-dark">営業許可</th>
+                                <td class="py-4 text-gray-600">
+                                    宅地建物取引業: 愛知県知事 (8) 第16823号<br>
+                                    建設業許可: 愛知県知事 (般) 第37673号
+                                </td>
+                            </tr>
+                            <tr class="border-b border-gray-200">
+                                <th class="py-4 pr-6 font-bold text-brand-dark">所属団体</th>
+                                <td class="py-4 text-gray-600">
+                                    ・(公社)愛知県宅地建物取引業協会<br>
+                                    ・(公社)全国宅地建物取引業保証協会<br>
+                                    ・(一社)全国賃貸不動産管理業協会<br>
+                                    ・日本不動産コンサルティング研究会
+                                </td>
+                            </tr>
+                            <tr class="border-b border-gray-200">
+                                <th class="py-4 pr-6 font-bold text-brand-dark">関連会社</th>
+                                <td class="py-4 text-gray-600">
+                                    マネジメントコア株式会社 (不動産総合管理・コンサル)
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Map and Access block -->
+            <div class="rounded-2xl overflow-hidden border border-gray-200 shadow-xl bg-white p-4">
+                <div class="flex items-center space-x-3 mb-4">
+                    <div class="w-10 h-10 bg-brand-red bg-opacity-10 text-brand-red rounded-full flex items-center justify-center">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-brand-dark">アクセスマップ</h4>
+                        <p class="text-xs text-gray-400">地下鉄「久屋大通」駅、「丸の内」駅それぞれ徒歩5分</p>
+                    </div>
+                </div>
+                
+                <!-- Google Map Iframe (High quality / precise pinpointing) -->
+                <div class="w-full h-96 bg-gray-100 relative rounded-xl overflow-hidden">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3261.2720235300585!2d136.9034375!3d35.1747805!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60037130b910b809%3A0xc39f99e32a6773be!2z44CSNDYwLTAwMDIg5oSb55-l55yM5ZCN5Y-k5bGL5biC5Lit5Yy65Li446Gu5YaF77yT5LiB55uu77yZ4oiS77yR77yW!5e0!3m2!1sja!2sjp!4v1689254000000!5m2!1sja!2sjp" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 3. BUSINESS MAIN (JIGYO HUB)               -->
+        <!-- ========================================== -->
+        <section id="page-jigyo" class="page-transition hidden py-24 max-w-7xl mx-auto px-4 md:px-12">
+            
+            <div class="text-center mb-16 pt-12">
+                <span class="font-english text-4xl md:text-6xl font-extrabold tracking-widest text-gray-100 block">OUR BUSINESS HUB</span>
+                <h2 class="text-2xl md:text-3xl text-brand-dark font-semibold -mt-6">事業内容一覧</h2>
+                <div class="w-16 h-1 bg-brand-red mx-auto mt-4"></div>
+            </div>
+
+            <!-- Hub list with descriptions pointing to sub-pages -->
+            <div class="space-y-12">
+                
+                <!-- Jigyo Link 1 -->
+                <div class="bg-white border border-gray-200 rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 grid grid-cols-1 md:grid-cols-12 gap-0">
+                    <div class="md:col-span-5 h-64 md:h-auto overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1507537297725-24a1c029d3ca?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover">
+                    </div>
+                    <div class="md:col-span-7 p-8 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs text-brand-red font-english font-bold uppercase tracking-wider block mb-2">01. CONSULTING</span>
+                            <h3 class="text-xl font-bold text-brand-dark mb-4">不動産コンサルティング</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed mb-6">
+                                土地の所有・運用を巡る多角的な問題を、オーナー様の目線で解決します。複雑な相続案件、複数権利者の集約、等価交換など、愛知県内の専門家ネットワークを結集して、最適なアセットプランを導き出します。
+                            </p>
+                        </div>
+                        <a href="#" onclick="navigateTo('jigyo-tochi'); return false;" class="inline-flex items-center space-x-2 text-xs font-bold text-brand-red hover:text-brand-redDark">
+                            <span>土地コンサルティング詳細ページへ</span>
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Jigyo Link 2 -->
+                <div class="bg-white border border-gray-200 rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 grid grid-cols-1 md:grid-cols-12 gap-0">
+                    <div class="md:col-span-5 h-64 md:h-auto overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover">
+                    </div>
+                    <div class="md:col-span-7 p-8 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs text-brand-red font-english font-bold uppercase tracking-wider block mb-2">02. BROKERAGE</span>
+                            <h3 class="text-xl font-bold text-brand-dark mb-4">不動産売買・賃貸・仲介</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed mb-6">
+                                売り主様・買い主様が双方とも安心して一生涯の契約を交わせるよう、専任のコンサルタントを設けてアフターサポートまで対応。オフィス、住居、開発用地にいたるまで、名古屋の市場動向に精通しています。
+                            </p>
+                        </div>
+                        <a href="#" onclick="navigateTo('jigyo-仲介'); return false;" class="inline-flex items-center space-x-2 text-xs font-bold text-brand-red hover:text-brand-redDark">
+                            <span>不動産売買仲介・賃貸ページへ</span>
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Jigyo Link 3 -->
+                <div class="bg-white border border-gray-200 rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 grid grid-cols-1 md:grid-cols-12 gap-0">
+                    <div class="md:col-span-5 h-64 md:h-auto overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover">
+                    </div>
+                    <div class="md:col-span-7 p-8 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs text-brand-red font-english font-bold uppercase tracking-wider block mb-2">03. MANAGEMENT</span>
+                            <h3 class="text-xl font-bold text-brand-dark mb-4">不動産管理 (賃貸マンション・ビル)</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed mb-6">
+                                当社独自のIREM（米国公認不動産経営管理士）ホルダーを中心に、一歩踏み込んだ資産管理。空室対策から、クレーム対応、経理処理報告、駐車場の管理までトータルしてオーナー様の利益安定を支援。
+                            </p>
+                        </div>
+                        <a href="#" onclick="navigateTo('jigyo-newopen'); return false;" class="inline-flex items-center space-x-2 text-xs font-bold text-brand-red hover:text-brand-redDark">
+                            <span>不動産管理・経営代行ページへ</span>
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Jigyo Link 4 -->
+                <div class="bg-white border border-gray-200 rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 grid grid-cols-1 md:grid-cols-12 gap-0">
+                    <div class="md:col-span-5 h-64 md:h-auto overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover">
+                    </div>
+                    <div class="md:col-span-7 p-8 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs text-brand-red font-english font-bold uppercase tracking-wider block mb-2">04. CONSTRUCTION</span>
+                            <h3 class="text-xl font-bold text-brand-dark mb-4">建築・修繕工事</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed mb-6">
+                                マンションのバリューアップを見越したリノベーション設計、時代に合った設備刷新、ならびに建物の延命に直結する長期大規模修繕工事。自社内の工事監理部門が責任を持って適切なコストと品質を担保します。
+                            </p>
+                        </div>
+                        <a href="#" onclick="navigateTo('jigyo-apartmanagement'); return false;" class="inline-flex items-center space-x-2 text-xs font-bold text-brand-red hover:text-brand-redDark">
+                            <span>建築修繕・改修工事ページへ</span>
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 3-1. JIGYO SUB: 不動産コンサルティング      -->
+        <!-- ========================================== -->
+        <section id="page-jigyo-tochi" class="page-transition hidden py-24 max-w-7xl mx-auto px-4 md:px-12">
+            
+            <div class="pt-12 mb-8">
+                <a href="#" onclick="navigateTo('jigyo'); return false;" class="text-xs text-brand-red font-bold hover:underline mb-2 block"><i class="fas fa-arrow-left mr-1"></i> 事業内容一覧に戻る</a>
+                <h2 class="text-2xl md:text-3xl text-brand-dark font-bold font-english">REAL ESTATE CONSULTING</h2>
+                <h3 class="text-xl text-gray-500 font-semibold mt-1">不動産コンサルティング・土地活用</h3>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <div class="lg:col-span-8 space-y-6 text-sm text-gray-600 leading-relaxed">
+                    <p class="text-base font-bold text-brand-dark">
+                        土地が持つ「ポテンシャル」と「価値」を最大化するご提案を。
+                    </p>
+                    <p>
+                        中央建託は、土地や建物の資産活用コンサルタントとしての豊富なバックグラウンドを持ちます。ただ眠らせているだけの空き地、収益性が低迷している老朽店舗など、現代の名古屋のニーズに合わせて甦らせます。
+                    </p>
+                    
+                    <div class="bg-brand-lightGray p-6 rounded-2xl border border-gray-200">
+                        <h4 class="font-bold text-brand-dark mb-3"><i class="fas fa-search-dollar text-brand-red mr-2"></i> 主な提供コンサルティング領域</h4>
+                        <ul class="space-y-3 pl-4 list-disc text-gray-700">
+                            <li><strong>等価交換事業のプランニング:</strong> 地主様とディベロッパーを結ぶ信頼のコーディネート。</li>
+                            <li><strong>相続・承継の事前コンサル:</strong> 相続税試算から納税原資の確保、不動産の分割適正化案まで提示。</li>
+                            <li><strong>権利関係調整:</strong> 借地権、底地権の整理といった交渉が複雑な案件も専門家が仲介。</li>
+                            <li><strong>市場調査レポート作成:</strong> 周辺賃料や将来人口を分析した上で決定する綿密なロードマップ。</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-4 border-l-4 border-brand-red bg-brand-red bg-opacity-5">
+                        <p class="font-bold text-brand-dark">ご相談の流れ</p>
+                        <p class="text-xs text-gray-500 mt-1">「ヒアリング」➔「現地調査・マーケティング」➔「最適プランのご提案」➔「実務契約とサポート」</p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-4 bg-brand-lightGray p-6 rounded-2xl border border-gray-200">
+                    <h4 class="font-bold text-brand-dark mb-4">他の事業内容</h4>
+                    <div class="flex flex-col space-y-3">
+                        <a href="#" onclick="navigateTo('jigyo-仲介'); return false;" class="block py-2.5 px-4 bg-white hover:bg-brand-red hover:text-white rounded-lg text-xs font-semibold text-brand-dark text-center transition">不動産売買・賃貸・仲介</a>
+                        <a href="#" onclick="navigateTo('jigyo-newopen'); return false;" class="block py-2.5 px-4 bg-white hover:bg-brand-red hover:text-white rounded-lg text-xs font-semibold text-brand-dark text-center transition">不動産管理</a>
+                        <a href="#" onclick="navigateTo('jigyo-apartmanagement'); return false;" class="block py-2.5 px-4 bg-white hover:bg-brand-red hover:text-white rounded-lg text-xs font-semibold text-brand-dark text-center transition">建築・修繕工事</a>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 3-2. JIGYO SUB: 不動産売買・仲介             -->
+        <!-- ========================================== -->
+        <section id="page-jigyo-仲介" class="page-transition hidden py-24 max-w-7xl mx-auto px-4 md:px-12">
+            
+            <div class="pt-12 mb-8">
+                <a href="#" onclick="navigateTo('jigyo'); return false;" class="text-xs text-brand-red font-bold hover:underline mb-2 block"><i class="fas fa-arrow-left mr-1"></i> 事業内容一覧に戻る</a>
+                <h2 class="text-2xl md:text-3xl text-brand-dark font-bold font-english">SALES, LEASING & BROKERAGE</h2>
+                <h3 class="text-xl text-gray-500 font-semibold mt-1">不動産売買・賃貸・仲介</h3>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <div class="lg:col-span-8 space-y-6 text-sm text-gray-600 leading-relaxed">
+                    <p class="text-base font-bold text-brand-dark">
+                        売り主様、買い主様双方が安心してお取引いただけるよう、全ての業務を一貫してお引き受け。
+                    </p>
+                    <p>
+                        中央建託では、お取引が完了して終わりではありません。専任のコンサルタントを置いてご契約からアフターサポート、次代への承継まで全てのライフサイクルに関わります。売却をお考えのオーナー様には迅速な査定と適正価格の提示を行い、購入希望の方には確かな収益シミュレーションをもってご紹介します。
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                        <div class="p-6 bg-white border border-gray-200 rounded-2xl shadow-sm hover:border-brand-red transition duration-300">
+                            <h4 class="font-bold text-brand-dark mb-2"><i class="fas fa-handshake text-brand-red mr-2"></i> 不動産の売却をお考えの方</h4>
+                            <p class="text-xs text-gray-500 leading-relaxed">
+                                「いくらで売れるか知りたい」「相続したが処分に困っている」。名古屋の実情を熟知したプロが、的確な机上査定・訪問査定を行い、売却プランを組み立てます。
+                            </p>
+                        </div>
+                        <div class="p-6 bg-white border border-gray-200 rounded-2xl shadow-sm hover:border-brand-red transition duration-300">
+                            <h4 class="font-bold text-brand-dark mb-2"><i class="fas fa-key text-brand-red mr-2"></i> 不動産の購入をお考えの方</h4>
+                            <p class="text-xs text-gray-500 leading-relaxed">
+                                事業用のビル一棟、店舗用のテナント、あるいは居住用の優良マンション。幅広い不動産データベースから、市場に出回らないクローズドな情報も含めご紹介します。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-4 bg-brand-lightGray p-6 rounded-2xl border border-gray-200">
+                    <h4 class="font-bold text-brand-dark mb-4">他の事業内容</h4>
+                    <div class="flex flex-col space-y-3">
+                        <a href="#" onclick="navigateTo('jigyo-tochi'); return false;" class="block py-2.5 px-4 bg-white hover:bg-brand-red hover:text-white rounded-lg text-xs font-semibold text-brand-dark text-center transition">不動産コンサルティング</a>
+                        <a href="#" onclick="navigateTo('jigyo-newopen'); return false;" class="block py-2.5 px-4 bg-white hover:bg-brand-red hover:text-white rounded-lg text-xs font-semibold text-brand-dark text-center transition">不動産管理</a>
+                        <a href="#" onclick="navigateTo('jigyo-apartmanagement'); return false;" class="block py-2.5 px-4 bg-white hover:bg-brand-red hover:text-white rounded-lg text-xs font-semibold text-brand-dark text-center transition">建築・修繕工事</a>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 3-3. JIGYO SUB: 不動産管理                  -->
+        <!-- ========================================== -->
+        <section id="page-jigyo-newopen" class="page-transition hidden py-24 max-w-7xl mx-auto px-4 md:px-12">
+            
+            <div class="pt-12 mb-8">
+                <a href="#" onclick="navigateTo('jigyo'); return false;" class="text-xs text-brand-red font-bold hover:underline mb-2 block"><i class="fas fa-arrow-left mr-1"></i> 事業内容一覧に戻る</a>
+                <h2 class="text-2xl md:text-3xl text-brand-dark font-bold font-english">PROPERTY MANAGEMENT</h2>
+                <h3 class="text-xl text-gray-500 font-semibold mt-1">不動産管理 (経営改善・リーシング)</h3>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <div class="lg:col-span-8 space-y-6 text-sm text-gray-600 leading-relaxed">
+                    <p class="text-base font-bold text-brand-dark">
+                        IREM認定CPM（不動産経営管理士）による科学的な管理手法。
+                    </p>
+                    <p>
+                        単なる管理（集集金や清掃）に留まらず、中央建託は不動産の「収益最大化」を目標としたマネジメントを実践。空室を埋めるためのリーシング戦略を立て、入居希望者への訴求度を高め、駐車場経営等の効率化も行います。
+                    </p>
+                    
+                    <div class="bg-brand-lightGray p-6 rounded-2xl border border-gray-200">
+                        <h4 class="font-bold text-brand-dark mb-3"><i class="fas fa-building text-brand-red mr-2"></i> 管理業務の総合力</h4>
+                        <ul class="space-y-2 pl-4 list-disc text-gray-700">
+                            <li><strong>客付け（リーシング）体制:</strong> 名古屋市内の大手・地元の不動産業者と強く結びつき客層を拡大。</li>
+                            <li><strong>テナントリレーション:</strong> 迅速なクレーム処理、お家賃等の集金・送金、滞納発生時の即応アクション。</li>
+                            <li><strong>日常管理・清掃:</strong> 常に美しい共用部を維持し、物件イメージ向上。</li>
+                            <li><strong>月極駐車場の受託:</strong> 面倒な空き駐車場の客募集や管理を一括して引き受けます。</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-4 bg-brand-lightGray p-6 rounded-2xl border border-gray-200">
+                    <h4 class="font-bold text-brand-dark mb-4">他の事業内容</h4>
+                    <div class="flex flex-col space-y-3">
+                        <a href="#" onclick="navigateTo('jigyo-tochi'); return false;" class="block py-2.5 px-4 bg-white hover:bg-brand-red hover:text-white rounded-lg text-xs font-semibold text-brand-dark text-center transition">不動産コンサルティング</a>
+                        <a href="#" onclick="navigateTo('jigyo-仲介'); return false;" class="block py-2.5 px-4 bg-white hover:bg-brand-red hover:text-white rounded-lg text-xs font-semibold text-brand-dark text-center transition">不動産売買・賃貸・仲介</a>
+                        <a href="#" onclick="navigateTo('jigyo-apartmanagement'); return false;" class="block py-2.5 px-4 bg-white hover:bg-brand-red hover:text-white rounded-lg text-xs font-semibold text-brand-dark text-center transition">建築・修繕工事</a>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 3-4. JIGYO SUB: 建築・修繕工事                -->
+        <!-- ========================================== -->
+        <section id="page-jigyo-apartmanagement" class="page-transition hidden py-24 max-w-7xl mx-auto px-4 md:px-12">
+            
+            <div class="pt-12 mb-8">
+                <a href="#" onclick="navigateTo('jigyo'); return false;" class="text-xs text-brand-red font-bold hover:underline mb-2 block"><i class="fas fa-arrow-left mr-1"></i> 事業内容一覧に戻る</a>
+                <h2 class="text-2xl md:text-3xl text-brand-dark font-bold font-english">CONSTRUCTION & REPAIRS</h2>
+                <h3 class="text-xl text-gray-500 font-semibold mt-1">建築・修繕工事 (バリューアップ＆大規模改修)</h3>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <div class="lg:col-span-8 space-y-6 text-sm text-gray-600 leading-relaxed">
+                    <p class="text-base font-bold text-brand-dark">
+                        時代に合わせた内装改修と、建物の資産価値を守る大規模修繕。
+                    </p>
+                    <p>
+                        入居者の求める設備や内装デザインは常に変化します。その時々に適切な投資・改修を行うことで物件の空室を防ぎます。
+                        また、避けては通れない大規模改修工事を、長期修繕計画に基づいて合理的に実施。無駄な中間マージンをカットし、自社監理だから実現できる高品質と適正コストの修繕をご案内。
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                        <div class="p-6 bg-white border border-gray-200 rounded-2xl shadow-sm hover:border-brand-red transition duration-300">
+                            <h4 class="font-bold text-brand-dark mb-2"><i class="fas fa-brush text-brand-red mr-2"></i> リフォーム・リノベーション</h4>
+                            <p class="text-xs text-gray-500 leading-relaxed">
+                                空室でお悩みの賃貸物件に対し、現在の若年層・ファミリーが好む明るくモダンな内装への改装をプロデュース。間取り変更、最新バス・キッチン導入をワンストップで行います。
+                            </p>
+                        </div>
+                        <div class="p-6 bg-white border border-gray-200 rounded-2xl shadow-sm hover:border-brand-red transition duration-300">
+                            <h4 class="font-bold text-brand-dark mb-2"><i class="fas fa-tools text-brand-red mr-2"></i> 大規模修繕・防水・外壁補修</h4>
+                            <p class="text-xs text-gray-500 leading-relaxed">
+                                外壁タイルの浮き修繕、屋上・バルコニーの防水工事、鉄部塗装、給排水管の改修までビル・マンション全体の健康診断を行い、不具合を未然に防ぎます。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-4 bg-brand-lightGray p-6 rounded-2xl border border-gray-200">
+                    <h4 class="font-bold text-brand-dark mb-4">他の事業内容</h4>
+                    <div class="flex flex-col space-y-3">
+                        <a href="#" onclick="navigateTo('jigyo-tochi'); return false;" class="block py-2.5 px-4 bg-white hover:bg-brand-red hover:text-white rounded-lg text-xs font-semibold text-brand-dark text-center transition">不動産コンサルティング</a>
+                        <a href="#" onclick="navigateTo('jigyo-仲介'); return false;" class="block py-2.5 px-4 bg-white hover:bg-brand-red hover:text-white rounded-lg text-xs font-semibold text-brand-dark text-center transition">不動産売買・賃貸・仲介</a>
+                        <a href="#" onclick="navigateTo('jigyo-newopen'); return false;" class="block py-2.5 px-4 bg-white hover:bg-brand-red hover:text-white rounded-lg text-xs font-semibold text-brand-dark text-center transition">不動産管理</a>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 4. SELL PROPERTIES (売買物件)                -->
+        <!-- ========================================== -->
+        <section id="page-sell-top" class="page-transition hidden py-24 max-w-7xl mx-auto px-4 md:px-12">
+            
+            <div class="text-center mb-16 pt-12">
+                <span class="font-english text-4xl md:text-6xl font-extrabold tracking-widest text-gray-100 block">PROPERTIES FOR SALE</span>
+                <h2 class="text-2xl md:text-3xl text-brand-dark font-semibold -mt-6">売買物件一覧</h2>
+                <div class="w-16 h-1 bg-brand-red mx-auto mt-4"></div>
+            </div>
+
+            <!-- Property listing grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Prop 1 -->
+                <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-lg hover:border-brand-red transition-all duration-300">
+                    <div class="relative h-48 bg-brand-navy">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover">
+                        <div class="absolute top-3 left-3 bg-brand-red text-white text-xs font-bold px-3 py-1 rounded">売地 (商業地)</div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-gray-400 font-bold">名古屋市中区丸の内三丁目</span>
+                        <h4 class="text-base font-bold text-brand-dark mt-1 mb-3">名古屋丸の内 開発ビル事業用地</h4>
+                        <div class="space-y-1 text-xs text-gray-600">
+                            <p><strong>販売価格:</strong> 4億2,000万円</p>
+                            <p><strong>土地面積:</strong> 185.50㎡ (約56.11坪)</p>
+                            <p><strong>アクセス:</strong> 地下鉄桜通線「久屋大通」駅 徒歩4分</p>
+                        </div>
+                        <button onclick="alert('詳細はお問い合わせください。');" class="mt-6 w-full py-2 bg-brand-red hover:bg-brand-dark text-white text-xs font-bold rounded-lg transition">
+                            資料請求・問い合わせ <i class="fas fa-chevron-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Prop 2 -->
+                <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-lg hover:border-brand-red transition-all duration-300">
+                    <div class="relative h-48 bg-brand-navy">
+                        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover">
+                        <div class="absolute top-3 left-3 bg-brand-red text-white text-xs font-bold px-3 py-1 rounded">一棟マンション</div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-gray-400 font-bold">名古屋市東区葵</span>
+                        <h4 class="text-base font-bold text-brand-dark mt-1 mb-3">プレミアムレジデンス新栄一棟</h4>
+                        <div class="space-y-1 text-xs text-gray-600">
+                            <p><strong>販売価格:</strong> 2億9,800万円 (満室時想定利回り: 5.8%)</p>
+                            <p><strong>構造:</strong> RC造 5階建 全16戸</p>
+                            <p><strong>アクセス:</strong> 地下鉄東山線「新栄町」駅 徒歩5分</p>
+                        </div>
+                        <button onclick="alert('詳細はお問い合わせください。');" class="mt-6 w-full py-2 bg-brand-red hover:bg-brand-dark text-white text-xs font-bold rounded-lg transition">
+                            資料請求・問い合わせ <i class="fas fa-chevron-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Prop 3 -->
+                <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-lg hover:border-brand-red transition-all duration-300">
+                    <div class="relative h-48 bg-brand-navy">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover">
+                        <div class="absolute top-3 left-3 bg-brand-red text-white text-xs font-bold px-3 py-1 rounded">中古店舗ビル</div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-gray-400 font-bold">名古屋市中村区名駅</span>
+                        <h4 class="text-base font-bold text-brand-dark mt-1 mb-3">名駅４丁目コンパクト商業ビル</h4>
+                        <div class="space-y-1 text-xs text-gray-600">
+                            <p><strong>販売価格:</strong> 6億5,000万円</p>
+                            <p><strong>建物面積:</strong> 320.15㎡ (延床)</p>
+                            <p><strong>アクセス:</strong> 「名古屋」駅桜通口 徒歩7分</p>
+                        </div>
+                        <button onclick="alert('詳細はお問い合わせください。');" class="mt-6 w-full py-2 bg-brand-red hover:bg-brand-dark text-white text-xs font-bold rounded-lg transition">
+                            資料請求・問い合わせ <i class="fas fa-chevron-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 5. RENTAL PROPERTIES (賃貸物件)              -->
+        <!-- ========================================== -->
+        <section id="page-rental" class="page-transition hidden py-24 max-w-7xl mx-auto px-4 md:px-12">
+            
+            <div class="text-center mb-16 pt-12">
+                <span class="font-english text-4xl md:text-6xl font-extrabold tracking-widest text-gray-100 block">RENTAL PROPERTIES</span>
+                <h2 class="text-2xl md:text-3xl text-brand-dark font-semibold -mt-6">賃貸物件一覧</h2>
+                <div class="w-16 h-1 bg-brand-red mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Rent Prop 1 -->
+                <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-lg hover:border-brand-red transition-all duration-300">
+                    <div class="relative h-48 bg-brand-navy">
+                        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover">
+                        <div class="absolute top-3 left-3 bg-brand-red text-white text-xs font-bold px-3 py-1 rounded">貸オフィス</div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-gray-400 font-bold">名古屋市中区丸の内</span>
+                        <h4 class="text-base font-bold text-brand-dark mt-1 mb-3">丸の内YSビル 8Fオフィス区画</h4>
+                        <div class="space-y-1 text-xs text-gray-600">
+                            <p><strong>月額賃料:</strong> 35万円 (共益費込)</p>
+                            <p><strong>専有面積:</strong> 85.20㎡ (約25.77坪)</p>
+                            <p><strong>アクセス:</strong> 地下鉄「久屋大通」駅 徒歩5分</p>
+                        </div>
+                        <button onclick="alert('詳細はお問い合わせください。');" class="mt-6 w-full py-2 bg-brand-red hover:bg-brand-dark text-white text-xs font-bold rounded-lg transition">
+                            空室確認・内覧予約 <i class="fas fa-chevron-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Rent Prop 2 -->
+                <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-lg hover:border-brand-red transition-all duration-300">
+                    <div class="relative h-48 bg-brand-navy">
+                        <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover">
+                        <div class="absolute top-3 left-3 bg-brand-red text-white text-xs font-bold px-3 py-1 rounded">貸マンション</div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-gray-400 font-bold">名古屋市東区白壁</span>
+                        <h4 class="text-base font-bold text-brand-dark mt-1 mb-3">プレステージ白壁 302号室</h4>
+                        <div class="space-y-1 text-xs text-gray-600">
+                            <p><strong>月額賃料:</strong> 18万円 (管理費: 10,000円)</p>
+                            <p><strong>間取り/面積:</strong> 2LDK / 68.50㎡</p>
+                            <p><strong>アクセス:</strong> 名鉄瀬戸線「尼ケ坂」駅 徒歩8分</p>
+                        </div>
+                        <button onclick="alert('詳細はお問い合わせください。');" class="mt-6 w-full py-2 bg-brand-red hover:bg-brand-dark text-white text-xs font-bold rounded-lg transition">
+                            空室確認・内覧予約 <i class="fas fa-chevron-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Rent Prop 3 -->
+                <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-lg hover:border-brand-red transition-all duration-300">
+                    <div class="relative h-48 bg-brand-navy">
+                        <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover">
+                        <div class="absolute top-3 left-3 bg-brand-red text-white text-xs font-bold px-3 py-1 rounded">貸店舗</div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-gray-400 font-bold">名古屋市中区錦</span>
+                        <h4 class="text-base font-bold text-brand-dark mt-1 mb-3">栄錦小路テナントビル 1F店舗</h4>
+                        <div class="space-y-1 text-xs text-gray-600">
+                            <p><strong>月額賃料:</strong> 48万円 (保証金10ヶ月)</p>
+                            <p><strong>面積/現況:</strong> 55.40㎡ / スケルトン渡し</p>
+                            <p><strong>アクセス:</strong> 地下鉄「栄」駅徒歩3分 (錦三丁目中心部)</p>
+                        </div>
+                        <button onclick="alert('詳細はお問い合わせください。');" class="mt-6 w-full py-2 bg-brand-red hover:bg-brand-dark text-white text-xs font-bold rounded-lg transition">
+                            空室確認・内覧予約 <i class="fas fa-chevron-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 6. MANAGED PROPERTIES (管理物件)             -->
+        <!-- ========================================== -->
+        <section id="page-kanri" class="page-transition hidden py-24 max-w-7xl mx-auto px-4 md:px-12">
+            
+            <div class="text-center mb-16 pt-12">
+                <span class="font-english text-4xl md:text-6xl font-extrabold tracking-widest text-gray-100 block">MANAGED PORTFOLIO</span>
+                <h2 class="text-2xl md:text-3xl text-brand-dark font-semibold -mt-6">管理受託物件一覧</h2>
+                <div class="w-16 h-1 bg-brand-red mx-auto mt-4"></div>
+            </div>
+
+            <!-- Management summary intro -->
+            <div class="bg-brand-lightGray p-8 rounded-3xl mb-12 flex flex-col md:flex-row justify-between items-center border border-gray-200">
+                <div class="mb-6 md:mb-0 max-w-2xl">
+                    <h3 class="text-lg font-bold text-brand-dark mb-2">オーナー様の大切な資産をトータルにサポート</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        中央建託が現在一括受託・ビル管理を行っている名古屋市内および近郊の物件・駐車場データです。入居促進から日常清掃、クレームゼロを追求する丁寧な管理姿勢で、解約率極少をキープしています。
+                    </p>
+                </div>
+                <button onclick="navigateTo('contact')" class="px-6 py-3 bg-brand-red text-white hover:bg-brand-dark rounded-xl text-xs font-bold transition shrink-0">
+                    空室対策・管理受託のご相談
+                </button>
+            </div>
+
+            <!-- Portfolio sub list -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <div class="bg-white border border-gray-200 p-5 rounded-2xl shadow-md hover:border-brand-red transition duration-300">
+                    <span class="text-xs text-brand-red font-bold block mb-1">【管理ビル】</span>
+                    <h4 class="font-bold text-brand-dark mb-2">丸の内YSビル</h4>
+                    <p class="text-xs text-gray-500">所在地: 名古屋市中区丸の内3丁目</p>
+                    <p class="text-xs text-gray-500 mt-2">受託形態: 総合PM管理・清掃一括</p>
+                </div>
+
+                <div class="bg-white border border-gray-200 p-5 rounded-2xl shadow-md hover:border-brand-red transition duration-300">
+                    <span class="text-xs text-brand-red font-bold block mb-1">【賃貸マンション】</span>
+                    <h4 class="font-bold text-brand-dark mb-2">プレステージ瑞穂運動場</h4>
+                    <p class="text-xs text-gray-500">所在地: 名古屋市瑞穂区豊岡通</p>
+                    <p class="text-xs text-gray-500 mt-2">受託形態: サブリース・集金代行</p>
+                </div>
+
+                <div class="bg-white border border-gray-200 p-5 rounded-2xl shadow-md hover:border-brand-red transition duration-300">
+                    <span class="text-xs text-brand-red font-bold block mb-1">【駐車場】</span>
+                    <h4 class="font-bold text-brand-dark mb-2">高峯町月極駐車場</h4>
+                    <p class="text-xs text-gray-500">所在地: 名古屋市昭和区高峯町</p>
+                    <p class="text-xs text-gray-500 mt-2">受託形態: 空駐車場募集・管理</p>
+                </div>
+
+                <div class="bg-white border border-gray-200 p-5 rounded-2xl shadow-md hover:border-brand-red transition duration-300">
+                    <span class="text-xs text-brand-red font-bold block mb-1">【商業倉庫ビル】</span>
+                    <h4 class="font-bold text-brand-dark mb-2">守山一棟倉庫・配送オフィス</h4>
+                    <p class="text-xs text-gray-500">所在地: 名古屋市守山区下志段味</p>
+                    <p class="text-xs text-gray-500 mt-2">受託形態: 建物設備維持・巡回管理</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 7. CASE STUDIES (実績一覧)                  -->
+        <!-- ========================================== -->
+        <section id="page-jisseki" class="page-transition hidden py-24 max-w-7xl mx-auto px-4 md:px-12">
+            
+            <div class="text-center mb-16 pt-12">
+                <span class="font-english text-4xl md:text-6xl font-extrabold tracking-widest text-gray-100 block">OUR ACHIEVEMENTS</span>
+                <h2 class="text-2xl md:text-3xl text-brand-dark font-semibold -mt-6">管理・修繕実績一覧</h2>
+                <div class="w-16 h-1 bg-brand-red mx-auto mt-4"></div>
+            </div>
+
+            <!-- Timelines for cases -->
+            <div class="relative border-l-2 border-brand-red ml-4 md:ml-12 pl-6 md:pl-10 space-y-12">
+                
+                <!-- Item 1 -->
+                <div class="relative">
+                    <span class="absolute -left-10 md:-left-[49px] top-1.5 bg-brand-red text-white w-7 h-7 md:w-8 md:h-8 rounded-full flex items-center justify-center font-bold text-xs">
+                        <i class="fas fa-check"></i>
+                    </span>
+                    <span class="text-xs font-english text-gray-400">2026年5月受託</span>
+                    <h4 class="text-lg font-bold text-brand-dark mt-1">【受託】名古屋市守山区 一棟倉庫ビルの管理業務を新規受託</h4>
+                    <p class="text-sm text-gray-600 mt-2 leading-relaxed">
+                        以前の管理会社による清掃品質、およびテナントからの苦情対応の遅れから当社長年のお客様よりご相談。専任担当を配置し、設備点検、周辺の日常清掃基準を再定義して早期に稼働・評価を改善しました。
+                    </p>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="relative">
+                    <span class="absolute -left-10 md:-left-[49px] top-1.5 bg-brand-red text-white w-7 h-7 md:w-8 md:h-8 rounded-full flex items-center justify-center font-bold text-xs">
+                        <i class="fas fa-check"></i>
+                    </span>
+                    <span class="text-xs font-english text-gray-400">2026年3月施工</span>
+                    <h4 class="text-lg font-bold text-brand-dark mt-1">【修繕】名古屋市東区 分譲マンション外壁タイル補修・大規模防水工事</h4>
+                    <p class="text-sm text-gray-600 mt-2 leading-relaxed">
+                        築18年が経過し、コンクリートクラックおよび上部バルコニーからの漏水が発生。自社監理にて高圧樹脂注入・ウレタン密着防水工事を実施。計画コストを当初予定より約15%削減することに成功。
+                    </p>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="relative">
+                    <span class="absolute -left-10 md:-left-[49px] top-1.5 bg-brand-red text-white w-7 h-7 md:w-8 md:h-8 rounded-full flex items-center justify-center font-bold text-xs">
+                        <i class="fas fa-check"></i>
+                    </span>
+                    <span class="text-xs font-english text-gray-400">2025年11月受託</span>
+                    <h4 class="text-lg font-bold text-brand-dark mt-1">【管理】昭和区高峯町月極駐車場 空車解消プロモーション</h4>
+                    <p class="text-sm text-gray-600 mt-2 leading-relaxed">
+                        近辺の集合住宅新築にあたり、長年空車の目立っていた月極区画についてネット誘客・現地看板を刷新。受託後わずか3ヶ月で満車稼働を達成しました。
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 8. PRIVACY POLICY (プライバシーポリシー)       -->
+        <!-- ========================================== -->
+        <section id="page-privacy" class="page-transition hidden py-24 max-w-4xl mx-auto px-4 md:px-12">
+            
+            <div class="pt-12 mb-8 text-center">
+                <h2 class="text-2xl md:text-3xl text-brand-dark font-bold">個人情報保護方針</h2>
+                <span class="text-xs text-gray-400 font-english block mt-1">/9331-2</span>
+            </div>
+
+            <div class="space-y-6 text-sm text-gray-600 leading-relaxed">
+                <p>
+                    中央建託株式会社（以下、「当社」）は、個人情報（個人に関する情報であって、特定の個人を識別できるもの）を適切に保護することが社会的責務であると考え、以下のポリシーに基づき個人情報の保護に努めます。
+                </p>
+                
+                <div>
+                    <h4 class="font-bold text-brand-dark mb-2">1. 個人情報の収集・利用目的</h4>
+                    <p>
+                        当社は、不動産の売買仲介、管理運営業務、建築修繕工事請負、およびコンサルティングサービスの提供にあたり、業務上必要な範囲内でのみ適切な手段によって個人情報を収集、ならびにお客様の合意範囲内で利用いたします。
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-brand-dark mb-2">2. 個人情報の第三者への提供の制限</h4>
+                    <p>
+                        当社は、収集したお客様の個人情報を、お客様の事前同意がある場合、または法令に基づく場合を除き、第三者に開示・提供いたしません。
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-brand-dark mb-2">3. 安全管理措置の徹底</h4>
+                    <p>
+                        当社は、管理する個人情報の漏えい、滅失、改ざんを防止するため、アクセスセキュリティ対策をはじめ合理的な組織的・技術的な安全措置を講じます。
+                    </p>
+                </div>
+
+                <div class="pt-6 border-t border-gray-200 text-xs text-gray-400">
+                    <p>中央建託株式会社 代表取締役 伊神 聡一</p>
+                    <p class="mt-1">改定日: 2026年1月1日</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 9. CONTACT FORM (お問い合わせ)              -->
+        <!-- ========================================== -->
+        <section id="page-contact" class="page-transition hidden py-24 max-w-4xl mx-auto px-4 md:px-12">
+            
+            <div class="pt-12 mb-8 text-center">
+                <span class="font-english text-4xl md:text-6xl font-extrabold tracking-widest text-gray-100 block">CONTACT US</span>
+                <h2 class="text-2xl md:text-3xl text-brand-dark font-semibold -mt-6">お問い合わせフォーム</h2>
+                <p class="text-xs text-gray-400 font-english mt-1">/?page_id=8552</p>
+                <div class="w-12 h-1 bg-brand-red mx-auto mt-4"></div>
+            </div>
+
+            <!-- Form Body -->
+            <form id="contactForm" onsubmit="submitContactForm(event)" class="bg-brand-lightGray border border-gray-200 rounded-3xl p-6 md:p-10 space-y-6 shadow-xl">
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs font-bold text-brand-dark mb-2">お名前 <span class="text-red-500">*</span></label>
+                        <input type="text" required name="name" class="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg focus:outline-none focus:border-brand-red text-sm" placeholder="山田 太郎">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-brand-dark mb-2">ふりがな</label>
+                        <input type="text" name="kana" class="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg focus:outline-none focus:border-brand-red text-sm" placeholder="やまだ たろう">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs font-bold text-brand-dark mb-2">メールアドレス <span class="text-red-500">*</span></label>
+                        <input type="email" required name="email" class="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg focus:outline-none focus:border-brand-red text-sm" placeholder="example@domain.com">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-brand-dark mb-2">電話番号</label>
+                        <input type="tel" name="tel" class="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg focus:outline-none focus:border-brand-red text-sm" placeholder="052-123-4567">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-brand-dark mb-2">お問い合わせ目的 <span class="text-red-500">*</span></label>
+                    <select required name="subject" class="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg focus:outline-none focus:border-brand-red text-sm text-gray-700">
+                        <option value="">-- 選択してください --</option>
+                        <option value="buy">不動産の購入希望・売買仲介のご相談</option>
+                        <option value="sell">土地・ビルの売却査定依頼</option>
+                        <option value="management">マンション・駐車場の一括管理について</option>
+                        <option value="construction">外壁修繕・リフォーム工事のご相談</option>
+                        <option value="other">その他一般的なお問い合わせ</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-brand-dark mb-2">お問い合わせ内容 <span class="text-red-500">*</span></label>
+                    <textarea required name="message" rows="6" class="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg focus:outline-none focus:border-brand-red text-sm" placeholder="具体的なご相談内容、物件種別、ご予算、ご要望などをご自由に入力ください。"></textarea>
+                </div>
+
+                <div class="flex items-center space-x-3">
+                    <input type="checkbox" required id="agree" class="accent-brand-red rounded h-4 w-4 cursor-pointer">
+                    <label for="agree" class="text-xs text-gray-500 cursor-pointer select-none">
+                        当社の <a href="#" onclick="navigateTo('privacy'); return false;" class="text-brand-red font-bold underline">個人情報保護方針 (Privacy Policy)</a> に同意する。
+                    </label>
+                </div>
+
+                <button type="submit" class="w-full py-4 bg-brand-dark text-white hover:bg-brand-red transition duration-300 font-bold text-sm rounded-xl flex items-center justify-center space-x-2 shadow-lg">
+                    <i class="fas fa-paper-plane text-brand-red"></i>
+                    <span>送信する</span>
+                </button>
+            </form>
+
+            <div id="contact-success" class="hidden mt-6 p-4 bg-green-100 border border-green-200 text-green-800 rounded-xl text-sm text-center">
+                <i class="fas fa-check-circle mr-2 text-green-600"></i> お問い合わせを送信いたしました。確認次第、担当者よりご連絡いたします。
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer Section with rich backgrounds -->
+    <footer class="bg-brand-dark text-white border-t border-gray-800 pt-16 pb-8 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 md:px-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative z-10">
+            <!-- Branding and base -->
+            <div>
+                <div class="flex items-center space-x-2 mb-4">
+                    <div class="w-8 h-8 border border-brand-red rounded-full flex items-center justify-center">
+                        <span class="text-brand-red text-xs">C</span>
+                    </div>
+                    <span class="font-bold tracking-widest text-lg text-white">中央建託株式会社</span>
+                </div>
+                <p class="text-xs text-gray-400 leading-relaxed mb-6">
+                    名古屋市中区丸の内三丁目9番16号<br>丸の内YSビル8階<br>
+                    TEL: 052-957-2122
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#" onclick="alert('LINE公式アカウント'); return false;" class="text-gray-400 hover:text-green-500 transition"><i class="fab fa-line text-xl"></i></a>
+                    <a href="#" onclick="alert('公式Twitter'); return false;" class="text-gray-400 hover:text-brand-red transition"><i class="fab fa-twitter text-xl"></i></a>
+                    <a href="#" onclick="alert('公式Instagram'); return false;" class="text-gray-400 hover:text-brand-red transition"><i class="fab fa-instagram text-xl"></i></a>
+                </div>
+            </div>
+
+            <!-- Quick sublinks -->
+            <div>
+                <h4 class="font-bold font-english text-xs tracking-wider text-brand-red mb-4 uppercase">SITEMAP</h4>
+                <ul class="space-y-2.5 text-xs text-gray-400">
+                    <li><a href="#" onclick="navigateTo('home'); return false;" class="hover:text-brand-red transition">HOME / トップページ</a></li>
+                    <li><a href="#" onclick="navigateTo('company'); return false;" class="hover:text-brand-red transition">会社概要</a></li>
+                    <li><a href="#" onclick="navigateTo('jigyo'); return false;" class="hover:text-brand-red transition">事業内容一覧</a></li>
+                    <li><a href="#" onclick="navigateTo('jisseki'); return false;" class="hover:text-brand-red transition">管理・工事実績</a></li>
+                </ul>
+            </div>
+
+            <!-- Business categories -->
+            <div>
+                <h4 class="font-bold font-english text-xs tracking-wider text-brand-red mb-4 uppercase">OUR SERVICES</h4>
+                <ul class="space-y-2.5 text-xs text-gray-400">
+                    <li><a href="#" onclick="navigateTo('jigyo-tochi'); return false;" class="hover:text-brand-red transition">不動産コンサルティング</a></li>
+                    <li><a href="#" onclick="navigateTo('jigyo-仲介'); return false;" class="hover:text-brand-red transition">不動産売買・賃貸仲介</a></li>
+                    <li><a href="#" onclick="navigateTo('jigyo-newopen'); return false;" class="hover:text-brand-red transition">不動産管理経営</a></li>
+                    <li><a href="#" onclick="navigateTo('jigyo-apartmanagement'); return false;" class="hover:text-brand-red transition">建築・修繕工事</a></li>
+                </ul>
+            </div>
+
+            <!-- License Info / Quick contact -->
+            <div>
+                <h4 class="font-bold font-english text-xs tracking-wider text-brand-red mb-4 uppercase">LICENSES</h4>
+                <div class="text-xs text-gray-400 space-y-2">
+                    <p>宅地建物取引業: 愛知県知事 (8) 第16823号</p>
+                    <p>建設業許可: 愛知県知事 (般) 第37673号</p>
+                    <div class="pt-4">
+                        <a href="#" onclick="navigateTo('privacy'); return false;" class="text-[10px] text-gray-500 hover:text-brand-red transition">プライバシーポリシー (/9331-2)</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 md:px-12 mt-12 pt-8 border-t border-gray-800 text-center text-xs text-gray-500">
+            <p>©2026 CHUO BUILDING TRUST CO LTD. ALL RIGHTS RESERVED.</p>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- INTERACTIVE ROUTING & COMPONENT LOGIC JS   -->
+    <!-- ========================================== -->
+    <script>
+        const PAGES = [
+            'home', 'company', 'jigyo', 
+            'jigyo-tochi', 'jigyo-仲介', 'jigyo-newopen', 'jigyo-apartmanagement', 
+            'sell-top', 'rental', 'kanri', 'jisseki', 'privacy', 'contact'
+        ];
+
+        // Active Routing Function
+        function navigateTo(pageId) {
+            // High-reliability check
+            if (!PAGES.includes(pageId)) return;
+
+            // Hide all pages with animation exit
+            PAGES.forEach(id => {
+                const pageEl = document.getElementById(`page-${id}`);
+                if (pageEl) {
+                    pageEl.classList.add('hidden');
+                }
+            });
+
+            // Reveal the targeted page with entry animation
+            const targetPage = document.getElementById(`page-${pageId}`);
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // Mobile Menu Safety close
+            const drawer = document.getElementById('mobile-drawer');
+            if (drawer && !drawer.classList.contains('hidden')) {
+                toggleMobileMenu();
+            }
+        }
+
+        // Ticker Automatic comments cycler (一言コメント)
+        const comments = [
+            "「名古屋市守山区 一棟倉庫ビルの管理業務を受託しました」",
+            "「名古屋市中区錦 商業ビルの改修工事が無事竣工を迎えました」",
+            "「昭和区高峯町 満車に伴い新規駐車場管理受託を開始しました」",
+            "「名古屋市東区葵 収益一棟RCマンションの売却仲介契約が成立しました」"
+        ];
+        let currentCommentIdx = 0;
+        setInterval(() => {
+            const ticker = document.getElementById('ticker-comment');
+            if (ticker) {
+                ticker.style.opacity = '0';
+                setTimeout(() => {
+                    currentCommentIdx = (currentCommentIdx + 1) % comments.length;
+                    ticker.textContent = comments[currentCommentIdx];
+                    ticker.style.opacity = '1';
+                }, 300);
+            }
+        }, 5000);
+
+        // Mobile Menu Toggling Drawer
+        function toggleMobileMenu() {
+            const drawer = document.getElementById('mobile-drawer');
+            const icon = document.getElementById('hamburger-icon');
+            if (drawer.classList.contains('hidden')) {
+                drawer.classList.remove('hidden');
+                drawer.classList.add('flex');
+                icon.setAttribute('d', 'M6 18L18 6M6 6l12 12');
+            } else {
+                drawer.classList.add('hidden');
+                drawer.classList.remove('flex');
+                icon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+            }
+        }
+
+        // Login Modal Control Handlers
+        function openLoginModal() {
+            const modal = document.getElementById('login-modal');
+            modal.classList.remove('hidden');
+        }
+
+        function closeLoginModal() {
+            const modal = document.getElementById('login-modal');
+            modal.classList.add('hidden');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            alert('ログインに成功しました。会員専用ダッシュボードへ接続します。');
+            closeLoginModal();
+        }
+
+        // Contact Form Mock submission
+        function submitContactForm(e) {
+            e.preventDefault();
+            const successEl = document.getElementById('contact-success');
+            const form = document.getElementById('contactForm');
+            successEl.classList.remove('hidden');
+            form.reset();
+            setTimeout(() => {
+                successEl.classList.add('hidden');
+            }, 6000);
+        }
+
+        // Scroll Carousel trigger manually
+        function scrollCarousel(direction) {
+            const carousel = document.getElementById('magazine-carousel');
+            const offset = 340; // width + gap
+            if (direction === 'left') {
+                carousel.scrollLeft -= offset;
+            } else {
+                carousel.scrollLeft += offset;
+            }
+        }
+    </script>
+</body>
+</html>
